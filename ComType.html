@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -467,6 +466,7 @@ select:focus-visible {
 ========================================================= */
 
 .console {
+  position: relative;
   border: 3px solid #FFC20A66;
   box-shadow:
     0 0 0 6px var(--n),
@@ -992,6 +992,813 @@ input[type="range"] {
   .how-dialog-panel { padding: 20px; }
 }
 
+
+/* =========================================================
+   32. XP BAR (ARCADE PLAYER LEVEL)
+========================================================= */
+
+.xpwrap {
+  width: 100%;
+  max-width: 320px;
+  margin-top: 8px;
+}
+
+.xptop {
+  display: flex;
+  justify-content: space-between;
+  font-size: .78rem;
+  color: var(--sb);
+  margin-bottom: 4px;
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+
+.xptop b {
+  color: var(--y);
+}
+
+.xpbar {
+  height: 12px;
+  background: #052a43;
+  border: 2px solid #B9D9E833;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.xpfill {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--o), var(--y));
+  box-shadow: 0 0 10px #FFC20A99;
+  transition: width .6s cubic-bezier(.3,1,.4,1);
+  width: 0%;
+}
+
+/* =========================================================
+   33. GAME MODE SELECTION CARDS
+========================================================= */
+
+.modegrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 6px;
+}
+
+.modecard {
+  position: relative;
+  text-align: left;
+  border: 2px solid #B9D9E830;
+  background: linear-gradient(160deg, #0a4668cc, #052a43cc);
+  border-radius: 22px;
+  padding: 16px;
+  cursor: pointer;
+  color: #fff;
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.modecard:hover {
+  transform: translateY(-4px);
+  border-color: var(--c, var(--y));
+  box-shadow: 0 14px 30px #0006, 0 0 22px color-mix(in srgb, var(--c, var(--y)) 50%, transparent);
+}
+
+.modecard:focus-visible {
+  outline: 3px solid var(--y);
+  outline-offset: 3px;
+}
+
+.modecard .micon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--c, var(--y)) 24%, transparent);
+}
+
+.modecard h3 {
+  font-size: 1.08rem;
+  color: #fff;
+}
+
+.modecard p {
+  font-size: .85rem;
+  color: var(--sb);
+  line-height: 1.4;
+  flex: 1;
+}
+
+.modecard .mtag {
+  align-self: flex-start;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--c, var(--y));
+  color: var(--n);
+}
+
+.modecard.soon {
+  opacity: .82;
+}
+
+.modecard.soon .mtag {
+  background: #B9D9E833;
+  color: var(--sb);
+  border: 1px solid #B9D9E855;
+}
+
+.modecard[data-mode="single"] { --c: var(--y); }
+.modecard[data-mode="practice"] { --c: var(--bt); }
+.modecard[data-mode="timeattack"] { --c: var(--o); }
+.modecard[data-mode="sentence"] { --c: var(--r); }
+.modecard[data-mode="survival"] { --c: #e86fa0; }
+.modecard[data-mode="multi"] { --c: var(--sb); }
+
+/* =========================================================
+   34. TOASTS
+========================================================= */
+
+#toasts {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(92vw, 340px);
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0a4668ee, #052a43ee);
+  border: 2px solid var(--y);
+  box-shadow: 0 10px 26px #0007, 0 0 18px #FFC20A55;
+  font-weight: 700;
+  font-size: .92rem;
+  animation: toastin .35s ease;
+}
+
+.toast.out {
+  animation: toastout .3s ease forwards;
+}
+
+.toast .temo {
+  font-size: 1.3rem;
+}
+
+.toast small {
+  display: block;
+  color: var(--sb);
+  font-weight: 500;
+  font-size: .78rem;
+}
+
+.toast.achieve {
+  border-color: var(--y);
+}
+
+.toast.level {
+  border-color: var(--bt);
+}
+
+.toast.info {
+  border-color: var(--sb);
+}
+
+@keyframes toastin {
+  from { opacity: 0; transform: translateX(40px); }
+}
+
+@keyframes toastout {
+  to { opacity: 0; transform: translateX(40px); }
+}
+
+/* =========================================================
+   35. GENERIC MODAL (CONFIRM / ACHIEVEMENTS / LEVEL UP)
+========================================================= */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  display: none;
+  place-items: center;
+  padding: 18px;
+  background: #031522cc;
+  backdrop-filter: blur(7px);
+}
+
+.modal.open {
+  display: grid;
+}
+
+.modal-panel {
+  width: min(100%, 440px);
+  max-height: min(88vh, 700px);
+  overflow-y: auto;
+  padding: 26px;
+  border-radius: 26px;
+  border: 2px solid #FFC20A88;
+  background: linear-gradient(145deg, #075B70, #083B5B 70%);
+  box-shadow: 0 24px 70px #0009;
+  animation: in .22s ease-out;
+  text-align: center;
+}
+
+.modal-panel.wide {
+  width: min(100%, 560px);
+}
+
+.modal-panel h2 {
+  margin-bottom: 6px;
+}
+
+.modal-panel p {
+  color: var(--sb);
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* =========================================================
+   36. COUNTDOWN OVERLAY
+========================================================= */
+
+.countdown {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  place-items: center;
+  background: #031522e6;
+  border-radius: 26px;
+  backdrop-filter: blur(4px);
+}
+
+.countdown.on {
+  display: grid;
+}
+
+.countnum {
+  font-size: 5.5rem;
+  font-weight: 700;
+  color: var(--y);
+  text-shadow: 0 0 40px #FFC20Acc, 4px 4px 0 var(--o);
+  animation: countpop .72s ease;
+}
+
+.countnum.go {
+  color: #7CF29A;
+  text-shadow: 0 0 40px #7CF29Acc, 4px 4px 0 var(--dt);
+  font-size: 3.6rem;
+}
+
+@keyframes countpop {
+  0% { transform: scale(.3); opacity: 0; }
+  40% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* =========================================================
+   37. LIVES (SURVIVAL MODE)
+========================================================= */
+
+.lives {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 4px;
+}
+
+.lives i {
+  opacity: .25;
+  filter: grayscale(1);
+}
+
+.lives i.on {
+  opacity: 1;
+  filter: none;
+  animation: heartbeat 1.1s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.14); }
+}
+
+.lifelost {
+  animation: lifelost .5s ease;
+}
+
+@keyframes lifelost {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.4) rotate(-10deg); opacity: .3; }
+}
+
+/* =========================================================
+   38. RESULTS: COMPARISON + ACHIEVEMENTS STRIP
+========================================================= */
+
+.compare {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.compare .cnum {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.compare .clabel {
+  font-size: .78rem;
+  color: var(--sb);
+  letter-spacing: .03em;
+}
+
+.compare .carrow {
+  font-size: 1.6rem;
+  color: var(--y);
+}
+
+.delta {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.delta.up {
+  background: #7CF29A22;
+  color: #7CF29A;
+}
+
+.delta.down {
+  background: #ff6b7a22;
+  color: #ff6b7a;
+}
+
+.delta.same {
+  background: #B9D9E822;
+  color: var(--sb);
+}
+
+.unlockstrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 14px 0;
+}
+
+.unlockchip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: #FFC20A22;
+  border: 1.5px solid var(--y);
+  font-weight: 700;
+  font-size: .86rem;
+  animation: bn .6s;
+}
+
+/* =========================================================
+   39. ACHIEVEMENTS COLLECTION
+========================================================= */
+
+.badgegrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.badgecard {
+  border-radius: 22px;
+  padding: 16px;
+  text-align: center;
+  border: 2px solid #B9D9E826;
+  background: #052a43b3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.badgecard .bicon {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  background: radial-gradient(circle, #FFE27A, var(--y) 70%);
+  box-shadow: 0 0 20px #FFC20A88;
+}
+
+.badgecard.locked {
+  opacity: .5;
+}
+
+.badgecard.locked .bicon {
+  background: #1d3b4f;
+  box-shadow: none;
+  filter: grayscale(1);
+}
+
+.badgecard h4 {
+  font-size: .98rem;
+}
+
+.badgecard p {
+  font-size: .78rem;
+  color: var(--sb);
+  line-height: 1.35;
+}
+
+.badgecard .bxp {
+  font-size: .72rem;
+  color: var(--y);
+  font-weight: 700;
+}
+
+.badgecard.unlocked {
+  animation: badgein .5s ease;
+}
+
+@keyframes badgein {
+  from { transform: scale(.85); opacity: 0; }
+}
+
+/* =========================================================
+   40. HISTORY: FILTERS + CHARTS
+========================================================= */
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.chartbox {
+  background: #052a43b3;
+  border: 2px solid #B9D9E826;
+  border-radius: 20px;
+  padding: 14px;
+}
+
+.chartbox h3 {
+  font-size: .92rem;
+  color: var(--sb);
+  margin-bottom: 8px;
+}
+
+.chartbox svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--y);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chart-area {
+  fill: url(#chartGrad);
+  opacity: .5;
+}
+
+.chart-dot {
+  fill: var(--y);
+}
+
+.chart-axis {
+  stroke: #B9D9E833;
+  stroke-width: 1;
+}
+
+.chart-label {
+  fill: var(--sb);
+  font-size: 7px;
+  font-family: var(--font);
+}
+
+.chart-bar {
+  fill: var(--bt);
+}
+
+.empty {
+  text-align: center;
+  padding: 30px 16px;
+  color: var(--sb);
+}
+
+.empty .eicon {
+  font-size: 2.6rem;
+  margin-bottom: 8px;
+}
+
+/* =========================================================
+   41. MULTIPLAYER LOBBY (PREVIEW)
+========================================================= */
+
+.mp-tabs {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.mp-tab {
+  border: 2px solid var(--bt);
+  background: none;
+  color: #fff;
+  border-radius: 999px;
+  padding: 8px 20px;
+  font: 700 .95rem var(--font);
+  cursor: pointer;
+}
+
+.mp-tab.on {
+  background: var(--bt);
+}
+
+.mp-panel {
+  display: none;
+}
+
+.mp-panel.on {
+  display: block;
+  animation: in .3s;
+}
+
+.mp-roomcode {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 14px 0;
+  flex-wrap: wrap;
+}
+
+.mp-code {
+  font: 700 1.6rem var(--font);
+  letter-spacing: .25em;
+  padding: 10px 22px;
+  border-radius: 16px;
+  background: #052a43;
+  border: 2px dashed var(--y);
+  color: var(--y);
+}
+
+.mp-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.mp-slot {
+  border-radius: 18px;
+  border: 2px dashed #B9D9E844;
+  background: #052a4380;
+  padding: 14px 8px;
+  text-align: center;
+}
+
+.mp-slot .mavatar {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 6px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  background: var(--y);
+}
+
+.mp-slot.you .mavatar {
+  box-shadow: 0 0 0 3px var(--bt);
+}
+
+.mp-slot.empty {
+  color: var(--sb);
+  font-size: .8rem;
+}
+
+.mp-slot .mname {
+  font-weight: 700;
+  font-size: .85rem;
+}
+
+.mp-slot .mready {
+  font-size: .72rem;
+  margin-top: 2px;
+  color: var(--sb);
+}
+
+.mp-slot.ready .mready {
+  color: #7CF29A;
+}
+
+.preview-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #FFC20A1c;
+  border: 1px solid var(--y);
+  color: #FFE99A;
+  padding: 12px 14px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  font-weight: 600;
+  font-size: .9rem;
+}
+
+/* =========================================================
+   42. SETTINGS TOGGLES
+========================================================= */
+
+.switch {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  flex: 0 0 46px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  position: absolute;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.switch .track {
+  position: absolute;
+  inset: 0;
+  background: #052a43;
+  border: 2px solid #B9D9E844;
+  border-radius: 99px;
+  transition: background .2s;
+}
+
+.switch .knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--sb);
+  transition: transform .2s;
+}
+
+.switch input:checked ~ .track {
+  background: #079B9D55;
+  border-color: var(--bt);
+}
+
+.switch input:checked ~ .knob {
+  transform: translateX(20px);
+  background: var(--y);
+}
+
+.settings-section {
+  margin: 20px 0 6px;
+  padding-top: 14px;
+  border-top: 1px solid #B9D9E822;
+  color: var(--y);
+  font-size: .82rem;
+  letter-spacing: .08em;
+}
+
+.settings-section:first-of-type {
+  border-top: none;
+  margin-top: 4px;
+  padding-top: 0;
+}
+
+/* =========================================================
+   43. PROFILE PAGE EXTRAS
+========================================================= */
+
+.profile-avatar-lg {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--y);
+  border: 5px solid var(--bt);
+  font-size: 3.8rem;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 14px;
+  box-shadow: 0 0 26px #079B9D99;
+}
+
+.badge-mini-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.badge-mini {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  background: radial-gradient(circle, #FFE27A, var(--y) 70%);
+}
+
+.badge-mini.locked {
+  background: #1d3b4f;
+  filter: grayscale(1);
+  opacity: .5;
+}
+
+/* =========================================================
+   44. CARD ENTRANCE STAGGER
+========================================================= */
+
+.stagger > * {
+  animation: in .45s both;
+}
+
+.stagger > *:nth-child(2) { animation-delay: .06s; }
+.stagger > *:nth-child(3) { animation-delay: .12s; }
+.stagger > *:nth-child(4) { animation-delay: .18s; }
+.stagger > *:nth-child(5) { animation-delay: .24s; }
+.stagger > *:nth-child(6) { animation-delay: .3s; }
+
+/* =========================================================
+   45. ANIMATION / MOTION PREFERENCE OVERRIDE
+========================================================= */
+
+body[data-anim="off"] *,
+body[data-anim="off"] *::before,
+body[data-anim="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* =========================================================
+   46. SMALL NAV LINK ROW (DASHBOARD HEADER)
+========================================================= */
+
+.navrow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+   47. RESPONSIVE: NEW COMPONENTS
+========================================================= */
+
+@media (max-width: 520px) {
+  .compare { grid-template-columns: 1fr auto 1fr; gap: 6px; }
+  .compare .cnum { font-size: 1.3rem; }
+  .countnum { font-size: 4rem; }
+  .mp-code { font-size: 1.2rem; letter-spacing: .15em; padding: 8px 14px; }
+  #toasts { left: 12px; right: 12px; max-width: none; top: 12px; }
+  .modal-panel { padding: 18px; }
+}
+
 </style>
 </head>
 
@@ -1060,6 +1867,34 @@ input[type="range"] {
 
 <div id="cf"></div>
 
+<!-- TOAST NOTIFICATIONS -->
+<div id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<!-- GENERIC CONFIRM DIALOG (replaces native confirm()) -->
+<div class="modal" id="confirmModal" role="alertdialog" aria-modal="true"
+  aria-labelledby="confirmTitle" aria-hidden="true">
+  <div class="modal-panel">
+    <h2 id="confirmTitle">Are you sure?</h2>
+    <p id="confirmMsg"></p>
+    <div class="confirm-actions">
+      <button class="btn ghost" id="confirmNo" type="button">Cancel</button>
+      <button class="btn" id="confirmYes" type="button">Yes, continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- ACHIEVEMENT / LEVEL-UP CELEBRATION MODAL -->
+<div class="modal" id="celebrateModal" role="dialog" aria-modal="true"
+  aria-labelledby="celebrateTitle" aria-hidden="true">
+  <div class="modal-panel">
+    <div class="trophy" id="celebrateIcon">🏅</div>
+    <h2 id="celebrateTitle">Achievement Unlocked!</h2>
+    <p id="celebrateMsg"></p>
+    <div class="confirm-actions">
+      <button class="btn big" id="celebrateClose" type="button">Nice! 🎉</button>
+    </div>
+  </div>
+</div>
 
 <!-- HOW TO PLAY DIALOG -->
 <div class="how-dialog" id="howToDialog" role="dialog"
@@ -1111,29 +1946,42 @@ input[type="range"] {
 
       <p>
         <span id="uGrade"></span>
-        · Level:
+        · Typing level:
         <b class="badge" id="uLevel"></b>
       </p>
+
+      <div class="xpwrap">
+        <div class="xptop">
+          <span>Player <b id="uPLevel">Lv.1</b></span>
+          <span id="uXpText">0 / 150 XP</span>
+        </div>
+        <div class="xpbar"><b class="xpfill" id="uXpFill"></b></div>
+      </div>
     </div>
 
-    <button class="btn ghost" data-go="edit">✏️ Profile</button>
-    <button class="btn ghost" data-go="settings">⚙️ Settings</button>
+    <div class="navrow">
+      <button class="btn ghost" data-go="edit">✏️ Profile</button>
+      <button class="btn ghost" data-go="histview">📊 History</button>
+      <button class="btn ghost" data-go="ach">🏅 Achievements</button>
+      <button class="btn ghost" data-go="settings">⚙️ Settings</button>
+    </div>
 
   </header>
 
-  <div class="grid" id="pStats"></div>
+  <div class="grid stagger" id="pStats"></div>
 
   <div class="card center">
 
     <h2>Pick a difficulty</h2>
+    <p style="color:var(--sb);margin-top:-6px">Applies to Single Player, Practice, Time Attack and Sentence Mode.</p>
 
     <div class="row" id="chips"></div>
 
-    <div class="row">
-      <button class="btn big" id="spBtn">🎮 Single Player</button>
-      <button class="btn big alt" data-go="multi">👥 Multiplayer</button>
-    </div>
+  </div>
 
+  <div class="card">
+    <h2>Choose your game mode</h2>
+    <div class="modegrid stagger" id="modeGrid"></div>
   </div>
 
   <div class="two">
@@ -1154,6 +2002,7 @@ input[type="range"] {
       <div id="hist"></div>
 
       <div class="row">
+        <button class="btn ghost sm" data-go="histview">📊 View full history</button>
         <button class="btn ghost sm" id="csvBtn">
           ⬇ Export my results (CSV)
         </button>
@@ -1171,16 +2020,22 @@ input[type="range"] {
 
   <div class="card console">
 
+    <div class="countdown" id="countdown" aria-live="assertive">
+      <div class="countnum" id="countnum">3</div>
+    </div>
+
     <div class="cbar">
       <i></i>
       <i></i>
       <i></i>
-      <b>AUDIO TYPING QUEST</b>
+      <b><span id="modeLabel">AUDIO TYPING QUEST</span></b>
     </div>
 
-    <div class="bar">
+    <div class="bar" id="barWrap">
       <b id="barFill"></b>
     </div>
+
+    <div class="lives" id="lives" hidden></div>
 
     <div class="grid" id="live"></div>
 
@@ -1207,6 +2062,7 @@ input[type="range"] {
       <div class="row">
         <button class="btn" id="submit">✔ Check</button>
         <button class="btn alt" id="skip">⏭ Next word</button>
+        <button class="btn alt" id="finishPractice" hidden>🏁 Finish practice</button>
         <button class="btn ghost" id="quit">✖ Quit</button>
       </div>
 
@@ -1226,17 +2082,52 @@ input[type="range"] {
     <p id="resMsg"></p>
   </div>
 
-  <div class="card center">
+  <div class="card center" id="dbStatusCard">
     <p id="dbStatus" class="hint" role="status" aria-live="polite">
       Your research result will be sent to the shared spreadsheet when connected.
     </p>
   </div>
 
+  <div class="card" id="compareCard" hidden>
+    <h2 style="text-align:center">Compared with your previous attempt</h2>
+    <div class="compare">
+      <div>
+        <div class="cnum" id="cmpPrevWpm">—</div>
+        <div class="clabel">Previous WPM</div>
+      </div>
+      <div class="carrow">→</div>
+      <div>
+        <div class="cnum" id="cmpNowWpm">—</div>
+        <div class="clabel">Current WPM</div>
+        <div class="delta" id="cmpWpmDelta"></div>
+      </div>
+    </div>
+    <div class="compare" style="margin-top:14px">
+      <div>
+        <div class="cnum" id="cmpPrevAcc">—</div>
+        <div class="clabel">Previous accuracy</div>
+      </div>
+      <div class="carrow">→</div>
+      <div>
+        <div class="cnum" id="cmpNowAcc">—</div>
+        <div class="clabel">Current accuracy</div>
+        <div class="delta" id="cmpAccDelta"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card center" id="unlockCard" hidden>
+    <h2>🎉 New achievements!</h2>
+    <div class="unlockstrip" id="unlockStrip"></div>
+  </div>
+
   <div class="grid" id="resGrid"></div>
 
   <div class="row">
-    <button class="btn big" id="retry">🔁 Retry</button>
+    <button class="btn big" id="retry">🔁 Play again</button>
     <button class="btn big alt" data-go="dash">🏠 Dashboard</button>
+    <button class="btn ghost" data-go="histview">📊 View history</button>
+    <button class="btn ghost" id="exportResultsBtn">⬇ Export results</button>
   </div>
 
 </section>
@@ -1251,16 +2142,59 @@ input[type="range"] {
 
     <h1>👥 Multiplayer lobby</h1>
 
-    <p class="warn">
-      🔌 Multiplayer is currently a preview.
-      Real online play needs a backend server, such as Firebase or WebSocket.
-    </p>
+    <div class="preview-banner">
+      🔌 <span>Multiplayer is a visual preview only. Real online matches need a live backend
+      (such as Firebase or a WebSocket server) that isn't connected yet — no fake players or
+      results are shown here.</span>
+    </div>
 
-    <div class="grid" id="rooms"></div>
+    <div class="mp-tabs">
+      <button class="mp-tab on" id="mpTabCreate" type="button">Create room</button>
+      <button class="mp-tab" id="mpTabJoin" type="button">Join room</button>
+    </div>
 
-    <div class="row">
-      <input id="code" placeholder="Room code">
-      <button class="btn" id="joinBtn">Join room</button>
+    <!-- CREATE ROOM -->
+    <div class="mp-panel on" id="mpCreatePanel">
+
+      <div class="row">
+        <label style="display:flex;align-items:center;gap:10px;font-weight:700">
+          Game difficulty
+          <select id="mpDiff">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+        <button class="btn" id="mpCreateBtn">🎲 Generate room</button>
+      </div>
+
+      <div class="mp-roomcode" id="mpRoomCodeWrap" hidden>
+        <span>Share this code:</span>
+        <span class="mp-code" id="mpRoomCode">—</span>
+        <button class="btn ghost sm" id="mpCopyCode">📋 Copy</button>
+      </div>
+
+      <div class="mp-slots" id="mpSlots"></div>
+
+      <div class="row">
+        <button class="btn alt" id="mpReadyBtn" hidden>✅ I'm ready</button>
+        <button class="btn ghost" id="mpStartBtn" hidden disabled
+          title="Waiting for a live server">🚀 Start match (preview)</button>
+      </div>
+
+    </div>
+
+    <!-- JOIN ROOM -->
+    <div class="mp-panel" id="mpJoinPanel">
+
+      <h2>Public rooms (preview)</h2>
+      <div class="grid" id="rooms"></div>
+
+      <div class="row">
+        <input id="code" placeholder="Room code">
+        <button class="btn" id="joinBtn">Join room</button>
+      </div>
+
     </div>
 
     <p class="fb" id="mpMsg"></p>
@@ -1283,15 +2217,26 @@ input[type="range"] {
 
     <h1>⚙️ Settings</h1>
 
+    <p class="settings-section">🔊 AUDIO</p>
+
     <label>
       Sound on
-      <input type="checkbox" id="sSound">
+      <span class="switch">
+        <input type="checkbox" id="sSound">
+        <span class="track"></span><span class="knob"></span>
+      </span>
     </label>
 
     <label>
       Volume
       <input type="range" id="sVol" min="0" max="1" step="0.1">
     </label>
+
+    <div class="row">
+      <button class="btn sm" id="testVoice">🔊 Test voice</button>
+    </div>
+
+    <p class="settings-section">🎮 GAMEPLAY</p>
 
     <label>
       Difficulty
@@ -1312,16 +2257,42 @@ input[type="range"] {
     </label>
 
     <label>
+      Show in-game hints &amp; tips
+      <span class="switch">
+        <input type="checkbox" id="sHints">
+        <span class="track"></span><span class="knob"></span>
+      </span>
+    </label>
+
+    <p class="settings-section">🎨 APPEARANCE &amp; MOTION</p>
+
+    <label>
       Theme
       <select id="sTheme">
-        <option value="">Ocean</option>
-        <option value="dark">Night</option>
-        <option value="sun">Sunrise</option>
+        <option value="">Default (Ocean)</option>
+        <option value="sun">Light (Sunrise)</option>
+        <option value="dark">Dark (Night)</option>
       </select>
     </label>
 
+    <label>
+      Enable animations
+      <span class="switch">
+        <input type="checkbox" id="sAnim">
+        <span class="track"></span><span class="knob"></span>
+      </span>
+    </label>
+
+    <label>
+      Reduce motion
+      <span class="switch">
+        <input type="checkbox" id="sReduceMotion">
+        <span class="track"></span><span class="knob"></span>
+      </span>
+    </label>
+
     <div class="row">
-      <button class="btn" id="testVoice">🔊 Test voice</button>
+      <button class="btn ghost sm" id="resetPrefsBtn">↺ Reset preferences</button>
       <button class="btn ghost" data-go="dash">← Back</button>
     </div>
 
@@ -1341,9 +2312,22 @@ input[type="range"] {
 
 <section id="edit" class="view">
 
+  <div class="card center">
+
+    <div class="profile-avatar-lg" id="pfAvatarLg"></div>
+    <h1 id="pfName"></h1>
+    <p id="pfSub" style="color:var(--sb)"></p>
+
+    <div class="grid" id="pfStats"></div>
+
+    <p style="color:var(--sb);font-size:.85rem;margin-top:4px">Badges earned</p>
+    <div class="badge-mini-row" id="pfBadges"></div>
+
+  </div>
+
   <div class="card form">
 
-    <h1>✏️ Edit profile</h1>
+    <h2>✏️ Edit profile</h2>
 
     <p>
       🔒 Registered login:
@@ -1363,6 +2347,58 @@ input[type="range"] {
       <button class="btn ghost" data-go="dash">← Back</button>
     </div>
 
+  </div>
+
+</section>
+
+<!-- =======================================================
+     GAME HISTORY
+======================================================= -->
+
+<section id="histview" class="view">
+
+  <div class="card">
+    <h1>📊 Game history</h1>
+    <p style="color:var(--sb)">Every completed attempt on this device, across all modes.</p>
+    <div class="row" id="histFilters"></div>
+
+    <div class="empty" id="histEmpty" hidden>
+      <div class="eicon">🗂️</div>
+      <p>No games yet for this filter. Play a round to start building your history!</p>
+    </div>
+
+    <div id="histList"></div>
+  </div>
+
+  <div class="card">
+    <h2>Progress over time</h2>
+    <div class="charts" id="histCharts"></div>
+  </div>
+
+  <div class="row">
+    <button class="btn ghost sm" id="csvBtn2">⬇ Export my results (CSV)</button>
+    <button class="btn ghost" data-go="dash">← Back</button>
+  </div>
+
+</section>
+
+<!-- =======================================================
+     ACHIEVEMENTS
+======================================================= -->
+
+<section id="ach" class="view">
+
+  <div class="card center">
+    <h1>🏅 Achievements</h1>
+    <p id="achProgress" style="color:var(--sb)"></p>
+  </div>
+
+  <div class="card">
+    <div class="badgegrid" id="badgeGrid"></div>
+  </div>
+
+  <div class="row">
+    <button class="btn ghost" data-go="dash">← Back</button>
   </div>
 
 </section>
@@ -1416,6 +2452,93 @@ function getStoredResults() {
   const results = store.get("tg_results", []);
   return Array.isArray(results) ? results : [];
 }
+
+/* =========================================================
+   1b. TOASTS AND DIALOGS (NEW)
+   Lightweight, reusable UI feedback. These do not touch any
+   research storage or calculations — presentation only.
+========================================================= */
+
+function toast(kind, title, msg, emoji) {
+  const wrap = $("toasts");
+  if (!wrap) return;
+
+  const el = document.createElement("div");
+  el.className = "toast " + kind;
+  el.innerHTML =
+    `<span class="temo" aria-hidden="true">${emoji || ""}</span>` +
+    `<span><b>${escapeHTML(title)}</b>` +
+    (msg ? `<small>${escapeHTML(msg)}</small>` : "") +
+    `</span>`;
+
+  wrap.appendChild(el);
+
+  setTimeout(() => {
+    el.classList.add("out");
+    setTimeout(() => el.remove(), 320);
+  }, 3800);
+}
+
+/*
+  Reusable confirm dialog. Replaces native confirm() so it matches
+  the game's visual language and works the same on every platform.
+*/
+function openConfirm(message, onYes, title) {
+  const modal = $("confirmModal");
+  const yesBtn = $("confirmYes");
+  const noBtn = $("confirmNo");
+
+  $("confirmTitle").textContent = title || "Are you sure?";
+  $("confirmMsg").textContent = message;
+
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+
+  function cleanup() {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    yesBtn.removeEventListener("click", onYesClick);
+    noBtn.removeEventListener("click", onNoClick);
+    modal.removeEventListener("click", onBackdropClick);
+  }
+
+  function onYesClick() {
+    cleanup();
+    onYes();
+  }
+
+  function onNoClick() {
+    cleanup();
+  }
+
+  function onBackdropClick(event) {
+    if (event.target === modal) cleanup();
+  }
+
+  yesBtn.addEventListener("click", onYesClick);
+  noBtn.addEventListener("click", onNoClick);
+  modal.addEventListener("click", onBackdropClick);
+
+  noBtn.focus();
+}
+
+function showLevelUp(newLevel) {
+  const modal = $("celebrateModal");
+
+  $("celebrateIcon").textContent = "⭐";
+  $("celebrateTitle").textContent = "Level up!";
+  $("celebrateMsg").textContent =
+    "You reached Player Level " + newLevel + "! Keep playing to earn more XP.";
+
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+}
+
+$("celebrateClose").addEventListener("click", () => {
+  const modal = $("celebrateModal");
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+});
 
 /* =========================================================
    2. LOGIN INTEGRATION
@@ -1954,6 +3077,181 @@ const MSGS = [
   "Outstanding! You are a typing star!"
 ];
 
+/*
+  Sentence Mode word pool (NEW).
+  These are short sentences instead of single words. The typing
+  engine below treats a sentence exactly like a long "word" —
+  it is compared character by character, so none of the research
+  WPM/accuracy formulas needed to change.
+*/
+const SENTENCES = {
+
+  easy: [
+    "the cat sat on the mat",
+    "i like to read books",
+    "she has a red bike",
+    "we play in the park",
+    "the sun is very hot",
+    "he can run very fast",
+    "my dog likes to play",
+    "the sky is clear today"
+  ],
+
+  medium: [
+    "the library opens early on weekdays",
+    "our teacher gave us a new project",
+    "she practices the piano every evening",
+    "the garden was full of bright flowers",
+    "they traveled across the mountain by bus",
+    "the students finished their science homework",
+    "a gentle breeze moved through the trees",
+    "he always checks his schedule before class"
+  ],
+
+  hard: [
+    "the committee will announce its final decision tomorrow",
+    "unnecessary distractions can reduce overall productivity significantly",
+    "the government introduced a new environmental policy yesterday",
+    "her pronunciation improved after months of daily practice",
+    "the restaurant's temperature control system needed maintenance",
+    "independent researchers published their findings in the journal",
+    "the architect recommended a more sustainable building material",
+    "parliament debated the proposal for almost three hours"
+  ]
+};
+
+/*
+  Game mode definitions (NEW).
+  Only "single" is the research mode — its results are saved to
+  tg_results and uploaded to the shared spreadsheet, exactly as
+  before. Every other mode is an optional, locally-saved activity
+  and is never mixed into the research dataset.
+
+  endsBy: "time"   -> ends when the countdown reaches zero
+          "manual" -> no timer; ends when the player presses
+                      "Finish practice"
+          "lives"  -> ends when all lives are lost
+*/
+const MODES = {
+
+  single: {
+    key: "single",
+    label: "Single Player",
+    icon: "🎮",
+    pool: "WORDS",
+    endsBy: "time",
+    research: true,
+    desc: "The main research activity — timed and saved to the shared study dataset."
+  },
+
+  practice: {
+    key: "practice",
+    label: "Practice Mode",
+    icon: "📝",
+    pool: "WORDS",
+    endsBy: "manual",
+    research: false,
+    desc: "No timer, no pressure. Go at your own pace — saved on this device only."
+  },
+
+  timeattack: {
+    key: "timeattack",
+    label: "Time Attack",
+    icon: "⏱️",
+    pool: "WORDS",
+    endsBy: "time",
+    fixedTime: 20,
+    research: false,
+    desc: "A fast 20-second sprint. How many words can you type?"
+  },
+
+  sentence: {
+    key: "sentence",
+    label: "Sentence Mode",
+    icon: "📜",
+    pool: "SENTENCES",
+    endsBy: "time",
+    research: false,
+    desc: "Listen to full sentences and type them out, not just single words."
+  },
+
+  survival: {
+    key: "survival",
+    label: "Survival Mode",
+    icon: "❤️",
+    pool: "WORDS",
+    endsBy: "lives",
+    lives: 3,
+    research: false,
+    desc: "You have 3 lives. Miss the same word twice and you lose one!"
+  },
+
+  multi: {
+    key: "multi",
+    label: "Multiplayer",
+    icon: "👥",
+    pool: "WORDS",
+    endsBy: "time",
+    research: false,
+    desc: "Create or join a room preview. Real-time play needs a live server."
+  }
+};
+
+/*
+  Achievements (NEW). These only read already-saved game sessions —
+  they never change a saved WPM, accuracy, or score.
+*/
+const ACHIEVEMENTS = [
+  {
+    id: "first_journey",
+    icon: "🚀",
+    name: "First Journey",
+    desc: "Complete your first game.",
+    xp: 20,
+    check: summary => summary.totalGames >= 1
+  },
+  {
+    id: "speedster",
+    icon: "⚡",
+    name: "Speedster",
+    desc: "Reach 40 WPM in a single game.",
+    xp: 40,
+    check: summary => summary.bestWpm >= 40
+  },
+  {
+    id: "perfect_typist",
+    icon: "🎯",
+    name: "Perfect Typist",
+    desc: "Finish a game with 100% accuracy.",
+    xp: 40,
+    check: summary => summary.hadPerfectAccuracy
+  },
+  {
+    id: "word_master",
+    icon: "📚",
+    name: "Word Master",
+    desc: "Complete 100 words in total.",
+    xp: 30,
+    check: summary => summary.totalWords >= 100
+  },
+  {
+    id: "consistent_player",
+    icon: "🗓️",
+    name: "Consistent Player",
+    desc: "Complete 5 games.",
+    xp: 30,
+    check: summary => summary.totalGames >= 5
+  },
+  {
+    id: "rising_star",
+    icon: "🌟",
+    name: "Rising Star",
+    desc: "Beat your previous personal best WPM.",
+    xp: 35,
+    check: summary => summary.improvedBest
+  }
+];
+
 /* =========================================================
    6. PLAYER SETTINGS
 ========================================================= */
@@ -2310,76 +3608,9 @@ $("saveProf").addEventListener("click", () => {
   show("dash");
 });
 
-/* =========================================================
-   13. SETTINGS
-========================================================= */
+/* Settings and logout handlers are installed in the completed continuation below. */
 
-function fillSettings() {
-
-  $("sSound").checked = cfg.sound;
-  $("sVol").value = cfg.vol;
-  $("sDiff").value = cfg.diff;
-  $("sTime").value = String(cfg.time);
-  $("sTheme").value = cfg.theme;
-}
-
-[
-  "sSound",
-  "sVol",
-  "sDiff",
-  "sTime",
-  "sTheme"
-].forEach(id => {
-
-  $(id).addEventListener("change", () => {
-
-    cfg.sound = $("sSound").checked;
-
-    cfg.vol = Math.max(
-      0,
-      Math.min(1, Number($("sVol").value))
-    );
-
-    cfg.diff = validDiffs.includes($("sDiff").value)
-      ? $("sDiff").value
-      : "easy";
-
-    cfg.time = [30, 60, 90].includes(Number($("sTime").value))
-      ? Number($("sTime").value)
-      : 60;
-
-    cfg.theme = validThemes.includes($("sTheme").value)
-      ? $("sTheme").value
-      : "";
-
-    saveCfg();
-    applyTheme();
-  });
-});
-
-/* =========================================================
-   14. LOGOUT
-========================================================= */
-
-$("logoutBtn").addEventListener("click", () => {
-
-  const confirmed = confirm(
-    "Log out of Audio Typing Quest? Your saved game results will remain on this device."
-  );
-
-  if (!confirmed) return;
-
-  /*
-    Clear the current login session.
-    Keep local results, player settings, and queued uploads.
-  */
-
-  localStorage.removeItem("studentName");
-  localStorage.removeItem("studentGrade");
-  localStorage.removeItem("participantCode");
-
-  window.location.href = "Final Login.html";
-});
+/* Logout handler is installed in the completed continuation below. */
 
 /* =========================================================
    15. TEXT TO SPEECH — CLEAR VOICE SETTINGS
@@ -3169,144 +4400,1169 @@ $("joinBtn").addEventListener("click", () => {
 });
 
 /* =========================================================
-   29. EXPORT RESULTS TO CSV
+   29. COMPLETED GAME SYSTEMS AND EVENT HANDLERS
+   This section completes the mode, progression, history,
+   settings, countdown, result, and export behavior.
 ========================================================= */
 
-$("csvBtn").addEventListener("click", () => {
+/* Extend the saved settings without breaking older player profiles. */
+cfg.hints = typeof savedCfg.hints === "boolean" ? savedCfg.hints : true;
+cfg.anim = typeof savedCfg.anim === "boolean" ? savedCfg.anim : true;
+cfg.reduceMotion = typeof savedCfg.reduceMotion === "boolean"
+  ? savedCfg.reduceMotion
+  : false;
 
-  const results = myResults();
+const MODE_HISTORY_KEY = "tg_mode_history";
+const ACHIEVEMENTS_KEY = "tg_achievements_" + regName;
+const XP_PER_LEVEL = 150;
 
-  if (!results.length) {
+let lastModeKey = "single";
+let historyFilter = "all";
+let latestRecord = null;
+let newlyUnlocked = [];
+let previewRoomCode = "";
+let previewReady = false;
 
-    alert("You do not have any results to export yet.");
+function motionEnabled() {
+  return !rm && !cfg.reduceMotion && cfg.anim;
+}
 
-    return;
-  }
+function applyMotionSettings() {
+  document.body.dataset.anim = motionEnabled() ? "on" : "off";
+}
 
-  /*
-    Do not include the student's registered display name
-    in the research CSV export.
-  */
+function readModeHistory() {
+  const value = store.get(MODE_HISTORY_KEY, []);
+  return Array.isArray(value) ? value : [];
+}
 
-  const keys = Object.keys(results[0]).filter(
-    key => key !== "student"
+function saveModeHistory(record) {
+  const all = readModeHistory();
+  all.push(record);
+  return store.set(MODE_HISTORY_KEY, all);
+}
+
+function allPlayerGames() {
+  const research = myResults().map(record => ({
+    ...record,
+    mode: "single",
+    modeLabel: "Single Player"
+  }));
+
+  const otherModes = readModeHistory().filter(
+    record => record.student === regName
   );
 
-  if (!keys.includes("participantCode")) {
-    keys.push("participantCode");
-  }
-
-  const headers = keys.map(key => {
-
-    return key === "participantCode"
-      ? "participant_code"
-      : key;
+  return research.concat(otherModes).sort((a, b) => {
+    return new Date(a.playedAt || 0).getTime() -
+      new Date(b.playedAt || 0).getTime();
   });
+}
 
-  const rows = results.map(record => {
-
-    return keys.map(key => {
-
-      const value = key === "participantCode"
-        ? (record[key] || "")
-        : (record[key] ?? "");
-
-      return JSON.stringify(value);
-
-    }).join(",");
-  });
-
-  const csv = [
-    headers.join(","),
-    ...rows
-  ].join("\n");
-
-  const blob = new Blob(
-    [csv],
-    { type: "text/csv;charset=utf-8" }
+function getAchievementSummary() {
+  const games = allPlayerGames();
+  const bestWpm = Math.max(0, ...games.map(record => Number(record.wpm) || 0));
+  const totalWords = games.reduce(
+    (sum, record) => sum + (Number(record.words) || 0),
+    0
+  );
+  const hadPerfectAccuracy = games.some(
+    record => Number(record.acc) === 100
   );
 
-  const url = URL.createObjectURL(blob);
+  let previousBest = 0;
+  let improvedBest = false;
 
-  const link = document.createElement("a");
+  for (const record of games) {
+    const currentWpm = Number(record.wpm) || 0;
+    if (currentWpm > previousBest && previousBest > 0) {
+      improvedBest = true;
+    }
+    previousBest = Math.max(previousBest, currentWpm);
+  }
 
-  link.href = url;
-  link.download = "my-typing-results.csv";
+  return {
+    totalGames: games.length,
+    bestWpm,
+    totalWords,
+    hadPerfectAccuracy,
+    improvedBest
+  };
+}
 
-  document.body.appendChild(link);
+function readUnlockedAchievements() {
+  const value = store.get(ACHIEVEMENTS_KEY, []);
+  return Array.isArray(value) ? value : [];
+}
 
-  link.click();
+function updateAchievementUnlocks(showNotifications = false) {
+  const summary = getAchievementSummary();
+  const previous = readUnlockedAchievements();
+  const current = ACHIEVEMENTS
+    .filter(achievement => achievement.check(summary))
+    .map(achievement => achievement.id);
 
-  link.remove();
+  newlyUnlocked = current.filter(id => !previous.includes(id));
+  store.set(ACHIEVEMENTS_KEY, current);
 
-  URL.revokeObjectURL(url);
+  if (showNotifications) {
+    newlyUnlocked.forEach(id => {
+      const achievement = ACHIEVEMENTS.find(item => item.id === id);
+      if (achievement) {
+        toast(
+          "achieve",
+          "Achievement unlocked!",
+          achievement.name + " · +" + achievement.xp + " XP",
+          achievement.icon
+        );
+      }
+    });
+  }
+
+  return current;
+}
+
+function totalPlayerXP() {
+  const gameXP = allPlayerGames().reduce((sum, record) => {
+    return sum + Math.max(10, Number(record.score) || 0);
+  }, 0);
+
+  const unlocked = readUnlockedAchievements();
+  const achievementXP = ACHIEVEMENTS.reduce((sum, achievement) => {
+    return sum + (unlocked.includes(achievement.id) ? achievement.xp : 0);
+  }, 0);
+
+  return gameXP + achievementXP;
+}
+
+function renderProgression() {
+  const xp = totalPlayerXP();
+  const playerLevel = Math.floor(xp / XP_PER_LEVEL) + 1;
+  const currentXP = xp % XP_PER_LEVEL;
+
+  $("uPLevel").textContent = "Lv." + playerLevel;
+  $("uXpText").textContent = currentXP + " / " + XP_PER_LEVEL + " XP";
+  $("uXpFill").style.width = (currentXP / XP_PER_LEVEL * 100) + "%";
+}
+
+function renderModeGrid() {
+  const modeOrder = [
+    "single",
+    "practice",
+    "timeattack",
+    "sentence",
+    "survival",
+    "multi"
+  ];
+
+  $("modeGrid").innerHTML = modeOrder.map(key => {
+    const mode = MODES[key];
+    const tag = key === "single" ? "RESEARCH MODE"
+      : key === "multi" ? "PREVIEW"
+      : "GAME MODE";
+
+    return `
+      <button class="modecard" type="button" data-mode="${key}">
+        <span class="micon" aria-hidden="true">${mode.icon}</span>
+        <h3>${escapeHTML(mode.label)}</h3>
+        <p>${escapeHTML(mode.desc)}</p>
+        <span class="mtag">${tag}</span>
+      </button>
+    `;
+  }).join("");
+}
+
+function renderDash() {
+  const games = allPlayerGames();
+  const researchResults = myResults();
+
+  $("uName").textContent = cfg.nick || regName;
+  $("uGrade").textContent = /^\d+$/.test(regGrade)
+    ? "Grade " + regGrade
+    : regGrade;
+  $("avatar").textContent = cfg.avatar;
+  $("uLevel").textContent = profileLevel();
+
+  const bestWpm = Math.max(0, ...games.map(record => Number(record.wpm) || 0));
+  const averageAccuracy = games.length
+    ? Math.round(games.reduce((sum, record) => {
+        return sum + (Number(record.acc) || 0);
+      }, 0) / games.length)
+    : 0;
+  const totalScore = games.reduce((sum, record) => {
+    return sum + (Number(record.score) || 0);
+  }, 0);
+
+  $("pStats").innerHTML = [
+    ["🎮", "Games played", games.length],
+    ["⚡", "Best WPM", bestWpm],
+    ["🎯", "Avg accuracy", averageAccuracy + "%"],
+    ["⭐", "Total score", totalScore],
+    ["📋", "Research rounds", researchResults.length]
+  ].map(statCard).join("");
+  count($("pStats"));
+
+  $("chips").innerHTML = ["easy", "medium", "hard"].map(difficulty => `
+    <button class="chip ${difficulty === cfg.diff ? "on" : ""}"
+            type="button" data-d="${difficulty}">
+      ${difficulty[0].toUpperCase() + difficulty.slice(1)}
+    </button>
+  `).join("");
+
+  const recent = games.slice(-5).reverse();
+  $("hist").innerHTML = recent.length
+    ? recent.map(record => `
+        <div class="hrow">
+          <span>${escapeHTML(record.modeLabel || "Single Player")}</span>
+          <span>${escapeHTML(record.diff || "")}</span>
+          <b>${Number(record.wpm) || 0} WPM</b>
+          <span>${Number(record.acc) || 0}%</span>
+        </div>
+      `).join("")
+    : "<p>No games yet. Choose a mode above to begin your first quest!</p>";
+
+  renderModeGrid();
+  renderProgression();
+}
+
+function show(id) {
+  document.querySelectorAll(".view").forEach(view => {
+    view.classList.toggle("active", view.id === id);
+  });
+
+  if (id === "dash") renderDash();
+  if (id === "settings") fillSettings();
+  if (id === "edit") fillEdit();
+  if (id === "histview") renderHistory();
+  if (id === "ach") renderAchievements();
+
+  window.scrollTo({ top: 0, behavior: motionEnabled() ? "smooth" : "auto" });
+}
+
+/* =========================================================
+   30. SETTINGS AND PROFILE COMPLETION
+========================================================= */
+
+function fillSettings() {
+  $("sSound").checked = cfg.sound;
+  $("sVol").value = String(cfg.vol);
+  $("sDiff").value = cfg.diff;
+  $("sTime").value = String(cfg.time);
+  $("sTheme").value = cfg.theme;
+  $("sHints").checked = cfg.hints;
+  $("sAnim").checked = cfg.anim;
+  $("sReduceMotion").checked = cfg.reduceMotion;
+}
+
+function fillEdit() {
+  $("eReg").textContent = regName;
+  $("eNick").value = cfg.nick;
+  $("pfName").textContent = cfg.nick || regName;
+  $("pfSub").textContent = (regGrade.startsWith("Grade") ? regGrade : "Grade " + regGrade) + " · " + profileLevel();
+  $("pfAvatarLg").textContent = cfg.avatar;
+
+  const games = allPlayerGames();
+  const bestWpm = Math.max(0, ...games.map(record => Number(record.wpm) || 0));
+  const averageAccuracy = games.length
+    ? Math.round(games.reduce((sum, record) => sum + (Number(record.acc) || 0), 0) / games.length)
+    : 0;
+
+  $("pfStats").innerHTML = [
+    ["🎮", "Games", games.length],
+    ["⚡", "Best WPM", bestWpm],
+    ["🎯", "Avg accuracy", averageAccuracy + "%"]
+  ].map(statCard).join("");
+  count($("pfStats"));
+
+  const unlocked = readUnlockedAchievements();
+  $("pfBadges").innerHTML = ACHIEVEMENTS.map(achievement => `
+    <span class="badge-mini ${unlocked.includes(achievement.id) ? "" : "locked"}"
+          title="${escapeHTML(achievement.name)}">${achievement.icon}</span>
+  `).join("");
+
+  pickAv = cfg.avatar;
+  drawAv();
+}
+
+function saveSettingsFromForm() {
+  cfg.sound = $("sSound").checked;
+  cfg.vol = Math.max(0, Math.min(1, Number($("sVol").value)));
+  cfg.diff = validDiffs.includes($("sDiff").value) ? $("sDiff").value : "easy";
+  cfg.time = [30, 60, 90].includes(Number($("sTime").value))
+    ? Number($("sTime").value)
+    : 60;
+  cfg.theme = validThemes.includes($("sTheme").value) ? $("sTheme").value : "";
+  cfg.hints = $("sHints").checked;
+  cfg.anim = $("sAnim").checked;
+  cfg.reduceMotion = $("sReduceMotion").checked;
+
+  saveCfg();
+  applyTheme();
+  applyMotionSettings();
+  toast("info", "Settings saved", "Your preferences have been updated.", "⚙️");
+}
+
+[
+  "sSound", "sVol", "sDiff", "sTime", "sTheme",
+  "sHints", "sAnim", "sReduceMotion"
+].forEach(id => {
+  $(id).addEventListener("change", saveSettingsFromForm);
+});
+
+$("resetPrefsBtn").addEventListener("click", () => {
+  openConfirm("Reset sound, gameplay, theme, and motion preferences to their defaults?", () => {
+    cfg.sound = true;
+    cfg.vol = 1;
+    cfg.diff = "easy";
+    cfg.time = 60;
+    cfg.theme = "";
+    cfg.hints = true;
+    cfg.anim = true;
+    cfg.reduceMotion = false;
+    saveCfg();
+    applyTheme();
+    applyMotionSettings();
+    fillSettings();
+    toast("info", "Preferences reset", "Default settings have been restored.", "↺");
+  }, "Reset preferences");
+});
+
+$("logoutBtn").addEventListener("click", () => {
+  openConfirm(
+    "Log out of Audio Typing Quest? Your saved results and pending research uploads will remain on this device.",
+    () => {
+      localStorage.removeItem("studentName");
+      localStorage.removeItem("studentGrade");
+      localStorage.removeItem("participantCode");
+      window.location.href = "Final Login.html";
+    },
+    "Log out"
+  );
 });
 
 /* =========================================================
-   30. GAME BUTTONS
+   31. GAME MODE SELECTION AND COUNTDOWN
 ========================================================= */
 
-$("spBtn").addEventListener("click", startGame);
+function renderLives() {
+  if (!g || !g.mode || g.mode.endsBy !== "lives") return;
+  $("lives").innerHTML = Array.from({ length: g.mode.lives }, (_, index) => {
+    return `<i class="${index < g.lives ? "on" : ""}" aria-label="${index < g.lives ? "Life remaining" : "Life lost"}">❤️</i>`;
+  }).join("");
+}
 
-$("retry").addEventListener("click", startGame);
+function startGame(modeKey = "single") {
+  const mode = MODES[modeKey];
+  if (!mode) return;
 
-$("replay").addEventListener("click", say);
+  if (modeKey === "multi") {
+    show("multi");
+    $("mpMsg").textContent = "Multiplayer is a lobby preview only. Connect a realtime backend before starting online matches.";
+    return;
+  }
 
-$("submit").addEventListener("click", submit);
+  if (g) stop();
 
-$("skip").addEventListener("click", skip);
+  lastModeKey = modeKey;
+  const source = mode.pool === "SENTENCES" ? SENTENCES : WORDS;
+  const wordPool = Array.isArray(source[cfg.diff]) ? source[cfg.diff] : WORDS.easy;
+  const limit = mode.endsBy === "time" ? (mode.fixedTime || cfg.time) : 0;
 
-$("quit").addEventListener("click", () => {
+  g = {
+    modeKey,
+    mode,
+    pool: shuffle(wordPool),
+    i: 0,
+    word: "",
+    tries: 0,
+    score: 0,
+    ok: 0,
+    bad: 0,
+    cc: 0,
+    wc: 0,
+    typed: 0,
+    start: 0,
+    left: limit,
+    limit,
+    lives: mode.lives || 0,
+    lock: true,
+    timer: null,
+    to: null,
+    countdownTimer: null,
+    started: false
+  };
 
+  $("modeLabel").textContent = mode.label.toUpperCase();
+  $("typed").value = "";
+  $("typed").disabled = true;
+  $("typed").placeholder = modeKey === "sentence"
+    ? "Type the sentence you hear..."
+    : "Type the word you hear...";
+  $("fb").textContent = "";
+  $("hint").textContent = cfg.hints ? mode.desc : "";
+  $("barWrap").hidden = mode.endsBy !== "time";
+  $("lives").hidden = mode.endsBy !== "lives";
+  $("finishPractice").hidden = mode.endsBy !== "manual";
+  $("skip").hidden = false;
+  $("barFill").style.width = "100%";
+  $("replay").disabled = true;
+  $("submit").disabled = true;
+  $("skip").disabled = true;
+  $("finishPractice").disabled = true;
+  $("countdown").classList.add("on");
+  $("countdown").setAttribute("aria-hidden", "false");
+  $("countnum").classList.remove("go");
+  $("countnum").textContent = "3";
+  renderLives();
+
+  show("game");
+  runCountdown();
+}
+
+function runCountdown() {
+  if (!g) return;
+  const sequence = ["3", "2", "1", "GO!"];
+  const duration = motionEnabled() ? 750 : 450;
+  let index = 0;
+
+  const step = () => {
+    if (!g) return;
+
+    const element = $("countnum");
+    element.classList.remove("go");
+    void element.offsetWidth;
+    element.textContent = sequence[index];
+
+    if (sequence[index] === "GO!") {
+      element.classList.add("go");
+    }
+
+    index++;
+
+    if (index < sequence.length) {
+      g.countdownTimer = setTimeout(step, duration);
+    } else {
+      g.countdownTimer = setTimeout(beginRound, duration * 0.55);
+    }
+  };
+
+  step();
+}
+
+function beginRound() {
   if (!g) return;
 
-  const confirmed = confirm(
-    "Are you sure you want to quit this game? This unfinished attempt will not be saved."
+  $("countdown").classList.remove("on");
+  $("countdown").setAttribute("aria-hidden", "true");
+  $("typed").disabled = false;
+  $("replay").disabled = false;
+  $("submit").disabled = false;
+  $("skip").disabled = false;
+  $("finishPractice").disabled = false;
+
+  g.started = true;
+  g.lock = false;
+  g.start = Date.now();
+  g.left = g.mode.endsBy === "time" ? g.limit : 0;
+  g.timer = setInterval(tick, 200);
+
+  nextWord();
+  tick();
+}
+
+$("modeGrid").addEventListener("click", event => {
+  const button = event.target.closest("[data-mode]");
+  if (!button) return;
+  startGame(button.dataset.mode);
+});
+
+/* =========================================================
+   32. GAME LOOP, ANSWERS, AND SCORING
+========================================================= */
+
+function nextWord() {
+  if (!g) return;
+
+  if (g.i >= g.pool.length) {
+    g.pool = shuffle(g.mode.pool === "SENTENCES" ? SENTENCES[cfg.diff] : WORDS[cfg.diff]);
+    g.i = 0;
+  }
+
+  g.word = g.pool[g.i++];
+  g.tries = 0;
+  g.lock = false;
+
+  $("typed").value = "";
+  $("fb").textContent = "";
+  $("fb").className = "fb";
+  $("typed").placeholder = g.modeKey === "sentence"
+    ? "Type the sentence you hear..."
+    : "Type the word you hear...";
+
+  const stage = $("stage");
+  stage.classList.remove("swap");
+  void stage.offsetWidth;
+  stage.classList.add("swap");
+
+  say();
+}
+
+function say() {
+  if (!g || !g.started) return;
+
+  const spoken = speak(g.word);
+  if (spoken) {
+    $("hint").textContent = cfg.hints
+      ? "🎧 Listen carefully. Press Replay whenever you need to hear it again."
+      : "";
+  } else {
+    $("hint").textContent = cfg.hints
+      ? (canSpeak ? "🔇 Sound is turned off. Enable sound in Settings to hear the prompt." : "Your browser does not support spoken audio. Try a browser with speech synthesis enabled.")
+      : "";
+  }
+
+  $("typed").focus();
+}
+
+function later(milliseconds, callback) {
+  if (!g) return;
+  g.lock = true;
+  clearTimeout(g.to);
+  $("submit").disabled = true;
+  $("skip").disabled = true;
+
+  g.to = setTimeout(() => {
+    if (!g) return;
+    $("submit").disabled = false;
+    $("skip").disabled = false;
+    callback();
+  }, milliseconds);
+}
+
+function calc(elapsedSeconds) {
+  if (!g) return { wpm: 0, acc: 100 };
+
+  const totalCharacters = g.cc + g.wc;
+  const wpm = elapsedSeconds > 0
+    ? Math.round(g.cc / 5 / (elapsedSeconds / 60))
+    : 0;
+  const accuracy = totalCharacters > 0
+    ? Math.round(g.cc / totalCharacters * 100)
+    : 100;
+
+  return { wpm, acc: accuracy };
+}
+
+function formatElapsed(seconds) {
+  const safe = Math.max(0, Math.floor(seconds || 0));
+  if (safe < 60) return safe + "s";
+  const minutes = Math.floor(safe / 60);
+  const remainder = String(safe % 60).padStart(2, "0");
+  return minutes + ":" + remainder;
+}
+
+function paint(elapsedSeconds) {
+  if (!g) return;
+
+  const stats = calc(elapsedSeconds);
+  const timeValue = g.mode.endsBy === "time"
+    ? formatElapsed(Math.ceil(g.left))
+    : formatElapsed(elapsedSeconds);
+
+  const values = {
+    time: timeValue,
+    score: g.score,
+    ok: g.ok,
+    bad: g.bad,
+    acc: stats.acc + "%",
+    wpm: stats.wpm
+  };
+
+  for (const key in values) {
+    const element = $("L_" + key);
+    if (!element) continue;
+
+    if (key === "score" && element.textContent !== String(values[key])) {
+      element.classList.remove("bump");
+      void element.offsetWidth;
+      element.classList.add("bump");
+    }
+
+    element.textContent = values[key];
+  }
+
+  if (g.mode.endsBy === "time" && g.limit > 0) {
+    $("barFill").style.width = Math.max(0, g.left / g.limit * 100) + "%";
+  }
+}
+
+function tick() {
+  if (!g || !g.started) return;
+
+  const elapsedSeconds = Math.max(0, (Date.now() - g.start) / 1000);
+
+  if (g.mode.endsBy === "time") {
+    g.left = Math.max(0, g.limit - elapsedSeconds);
+    if (g.left <= 0) {
+      finish();
+      return;
+    }
+  } else {
+    g.left = elapsedSeconds;
+  }
+
+  paint(elapsedSeconds);
+}
+
+function submit() {
+  if (!g || !g.started || g.lock || $("typed").disabled) return;
+
+  const typedText = $("typed").value.trim().toLowerCase();
+  const correctText = String(g.word).toLowerCase();
+  if (!typedText) return;
+
+  let matchingCharacters = 0;
+  for (let index = 0; index < typedText.length; index++) {
+    if (typedText[index] === correctText[index]) matchingCharacters++;
+  }
+
+  g.cc += matchingCharacters;
+  g.wc += Math.max(typedText.length, correctText.length) - matchingCharacters;
+  g.typed += typedText.length;
+
+  if (typedText === correctText) {
+    const points = (g.tries ? 5 : 10) + correctText.length;
+    g.ok++;
+    g.score += points;
+
+    $("fb").textContent = "✅ Correct! +" + points;
+    $("fb").className = "fb good";
+    flash("pop");
+    float("+" + points);
+    later(550, nextWord);
+  } else {
+    g.bad++;
+    flash("shake");
+    $("fb").className = "fb bad";
+
+    if (g.tries === 0) {
+      g.tries = 1;
+      $("fb").textContent = "❌ Not quite. Listen again and try once more.";
+      $("typed").value = "";
+
+      setTimeout(() => {
+        if (g && g.started && !g.lock) say();
+      }, 450);
+    } else {
+      $("fb").textContent = "❌ The correct answer was: " + g.word;
+
+      if (g.mode.endsBy === "lives") {
+        g.lives = Math.max(0, g.lives - 1);
+        renderLives();
+        if (g.lives <= 0) {
+          later(900, finish);
+        } else {
+          later(1000, nextWord);
+        }
+      } else {
+        later(1100, nextWord);
+      }
+    }
+  }
+
+  paint((Date.now() - g.start) / 1000);
+}
+
+function skip() {
+  if (!g || !g.started || g.lock) return;
+
+  g.bad++;
+  g.wc += String(g.word).length;
+  $("fb").textContent = "⏭ Skipped. The prompt was: " + g.word;
+  $("fb").className = "fb bad";
+  flash("shake");
+
+  if (g.mode.endsBy === "lives") {
+    g.lives = Math.max(0, g.lives - 1);
+    renderLives();
+    if (g.lives <= 0) {
+      later(700, finish);
+      return;
+    }
+  }
+
+  later(850, nextWord);
+}
+
+function stop() {
+  if (!g) return;
+
+  clearInterval(g.timer);
+  clearTimeout(g.to);
+  clearTimeout(g.countdownTimer);
+
+  if (canSpeak) speechSynthesis.cancel();
+  $("replay").classList.remove("talk");
+  $("countdown").classList.remove("on");
+  $("countdown").setAttribute("aria-hidden", "true");
+  $("typed").disabled = false;
+}
+
+function finish() {
+  if (!g) return;
+
+  const finishedGame = g;
+  const elapsedSeconds = finishedGame.started
+    ? Math.max(0, (Date.now() - finishedGame.start) / 1000)
+    : 0;
+  const durationSeconds = finishedGame.mode.endsBy === "time"
+    ? Math.min(finishedGame.limit, Math.round(elapsedSeconds))
+    : Math.round(elapsedSeconds);
+  const stats = calc(elapsedSeconds);
+  const playedAt = new Date().toISOString();
+  const researchMode = finishedGame.mode.research === true;
+
+  const previousRecords = researchMode
+    ? myResults()
+    : readModeHistory().filter(record => record.student === regName && record.mode === finishedGame.modeKey);
+  const previousRecord = previousRecords.length
+    ? previousRecords[previousRecords.length - 1]
+    : null;
+
+  const allResults = getStoredResults();
+  const participantAttempts = allResults.filter(
+    record => record.participantCode === participantCode
+  );
+  const modeAttempts = readModeHistory().filter(
+    record => record.student === regName && record.mode === finishedGame.modeKey
   );
 
-  if (!confirmed) return;
+  const record = {
+    recordId: createResearchRecordId(),
+    student: regName,
+    participantCode,
+    grade: regGrade,
+    n: researchMode ? participantAttempts.length + 1 : modeAttempts.length + 1,
+    date: new Date().toLocaleDateString(),
+    playedAt,
+    durationSeconds,
+    diff: cfg.diff,
+    limit: finishedGame.limit,
+    wpm: stats.wpm,
+    acc: stats.acc,
+    cc: finishedGame.cc,
+    wc: finishedGame.wc,
+    bad: finishedGame.bad,
+    typed: finishedGame.typed,
+    score: finishedGame.score,
+    words: finishedGame.ok,
+    mode: finishedGame.modeKey,
+    modeLabel: finishedGame.mode.label,
+    livesRemaining: finishedGame.mode.endsBy === "lives" ? finishedGame.lives : null
+  };
 
   stop();
-
   g = null;
 
-  show("dash");
+  let saved = false;
+  if (researchMode) {
+    allResults.push(record);
+    saved = store.set("tg_results", allResults);
+  } else {
+    saved = saveModeHistory(record);
+  }
+
+  updateAchievementUnlocks(true);
+  latestRecord = record;
+  showResults(record, previousRecord, researchMode);
+
+  if (!saved) {
+    setDatabaseStatus("⚠️ Browser storage could not save this result. Please export any available research results as a backup.");
+  } else if (researchMode) {
+    setDatabaseStatus("📤 Your research result is saved on this device and is being sent to Google Sheets...");
+    sendResearchRecord(record).catch(error => {
+      console.error("Could not upload research result:", error);
+      setDatabaseStatus("⚠️ Upload could not be confirmed. Your result remains saved on this device and will retry when possible.");
+    });
+  } else {
+    setDatabaseStatus("✅ This game is saved on this device only. It is not included in the research spreadsheet.");
+  }
+}
+
+/* =========================================================
+   33. RESULTS, COMPARISON, AND ACHIEVEMENT UNLOCKS
+========================================================= */
+
+function showResults(record, previousRecord, researchMode = false) {
+  const levelIndex = levelFor(record.wpm * record.acc / 100, record.acc);
+  const message = (MSGS[levelIndex] || MSGS[0]) +
+    (record.modeLabel ? " Mode: " + record.modeLabel + "." : "");
+
+  $("resLvl").textContent = LEVELS[levelIndex] + " performance";
+  $("resMsg").textContent = message;
+
+  $("resGrid").innerHTML = [
+    ["⚡", "WPM", record.wpm],
+    ["🎯", "Accuracy", record.acc + "%"],
+    ["✅", "Correct chars", record.cc],
+    ["❌", "Incorrect chars", record.wc],
+    ["⚠️", "Mistakes", record.bad],
+    ["⏱️", "Time taken", record.durationSeconds + "s"],
+    ["⌨️", "Chars typed", record.typed],
+    ["⭐", "Final score", record.score],
+    ["🎚️", "Difficulty", record.diff],
+    ["📝", "Words completed", record.words]
+  ].map(statCard).join("");
+
+  const compare = Boolean(previousRecord);
+  $("compareCard").hidden = !compare;
+  if (compare) {
+    $("cmpPrevWpm").textContent = Number(previousRecord.wpm) || 0;
+    $("cmpNowWpm").textContent = Number(record.wpm) || 0;
+    $("cmpPrevAcc").textContent = (Number(previousRecord.acc) || 0) + "%";
+    $("cmpNowAcc").textContent = (Number(record.acc) || 0) + "%";
+    setDelta("cmpWpmDelta", Number(record.wpm) - Number(previousRecord.wpm), " WPM");
+    setDelta("cmpAccDelta", Number(record.acc) - Number(previousRecord.acc), "%");
+  }
+
+  $("unlockCard").hidden = newlyUnlocked.length === 0;
+  $("unlockStrip").innerHTML = newlyUnlocked.map(id => {
+    const achievement = ACHIEVEMENTS.find(item => item.id === id);
+    return achievement
+      ? `<span class="unlockchip">${achievement.icon} ${escapeHTML(achievement.name)} · +${achievement.xp} XP</span>`
+      : "";
+  }).join("");
+
+  $("exportResultsBtn").textContent = "⬇ Export research results";
+  $("exportResultsBtn").title = researchMode
+    ? "Export anonymized research results as CSV"
+    : "Export completed research-mode results as CSV";
+
+  if (!researchMode) {
+    setDatabaseStatus("✅ Saved locally. This optional game mode is excluded from the research spreadsheet.");
+  }
+
+  show("results");
+  count($("resGrid"));
+  confetti();
+}
+
+function setDelta(id, difference, suffix) {
+  const element = $(id);
+  const rounded = Math.round(difference * 10) / 10;
+  element.textContent = (rounded > 0 ? "+" : "") + rounded + suffix;
+  element.className = "delta " + (rounded > 0 ? "up" : rounded < 0 ? "down" : "same");
+}
+
+function count(box) {
+  if (!box) return;
+  box.querySelectorAll("[data-n]").forEach(element => {
+    const number = Number(element.dataset.n) || 0;
+    const suffix = element.dataset.s || "";
+    const start = performance.now();
+
+    function animate(now) {
+      const progress = motionEnabled() ? Math.min(1, (now - start) / 700) : 1;
+      element.textContent = Math.round(number * progress) + suffix;
+      if (progress < 1) requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+  });
+}
+
+function confetti() {
+  if (!motionEnabled()) return;
+  $("cf").innerHTML = Array.from({ length: 44 }, (_, index) => `
+    <i class="cf" style="left:${Math.random() * 100}%;background:${C[index % C.length]};animation-delay:${(Math.random() * 1.2).toFixed(2)}s"></i>
+  `).join("");
+  setTimeout(() => { $("cf").innerHTML = ""; }, 4500);
+}
+
+/* =========================================================
+   34. HISTORY, FILTERS, AND LOCAL PROGRESS CHARTS
+========================================================= */
+
+function historyModeLabel(record) {
+  return record.modeLabel || MODES[record.mode || "single"]?.label || "Single Player";
+}
+
+function chartMarkup(title, records, field, suffix) {
+  if (!records.length) {
+    return `<div class="chartbox"><h3>${escapeHTML(title)}</h3><p class="empty">Complete a game to see your progress.</p></div>`;
+  }
+
+  const values = records.map(record => Number(record[field]) || 0);
+  const max = Math.max(1, ...values);
+  const width = 320;
+  const chartHeight = 104;
+  const gap = 8;
+  const barWidth = Math.max(10, (width - 28 - gap * (values.length - 1)) / values.length);
+  const bars = values.map((value, index) => {
+    const height = Math.max(3, value / max * chartHeight);
+    const x = 14 + index * (barWidth + gap);
+    const y = chartHeight - height + 6;
+    return `<rect class="chart-bar" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barWidth.toFixed(1)}" height="${height.toFixed(1)}" rx="3"><title>Game ${index + 1}: ${value}${suffix}</title></rect>`;
+  }).join("");
+
+  return `
+    <div class="chartbox">
+      <h3>${escapeHTML(title)}</h3>
+      <svg viewBox="0 0 320 130" role="img" aria-label="${escapeHTML(title)} bar chart">
+        <line class="chart-axis" x1="8" y1="110" x2="312" y2="110"></line>
+        ${bars}
+        <text class="chart-label" x="10" y="124">Oldest</text>
+        <text class="chart-label" x="310" y="124" text-anchor="end">Newest</text>
+      </svg>
+      <p style="color:var(--sb);font-size:.78rem">Highest: ${max}${suffix}</p>
+    </div>
+  `;
+}
+
+function renderHistory() {
+  const games = allPlayerGames();
+  const filters = [
+    ["all", "All"],
+    ["single", "Research"],
+    ["practice", "Practice"],
+    ["timeattack", "Time Attack"],
+    ["sentence", "Sentences"],
+    ["survival", "Survival"]
+  ];
+
+  $("histFilters").innerHTML = filters.map(([key, label]) => `
+    <button type="button" class="chip ${historyFilter === key ? "on" : ""}" data-history-filter="${key}">${label}</button>
+  `).join("");
+
+  const filtered = historyFilter === "all"
+    ? games
+    : games.filter(record => (record.mode || "single") === historyFilter);
+
+  $("histEmpty").hidden = filtered.length > 0;
+  $("histList").innerHTML = filtered.slice().reverse().map(record => `
+    <div class="hrow">
+      <span><b>${escapeHTML(historyModeLabel(record))}</b><br><small>${escapeHTML(record.date || "")}</small></span>
+      <span>${escapeHTML(record.diff || "")}</span>
+      <b>${Number(record.wpm) || 0} WPM</b>
+      <span>${Number(record.acc) || 0}%</span>
+      <span>${Number(record.score) || 0} pts</span>
+    </div>
+  `).join("");
+
+  const chartRecords = filtered.slice(-10);
+  $("histCharts").innerHTML =
+    chartMarkup("Words per minute", chartRecords, "wpm", " WPM") +
+    chartMarkup("Accuracy", chartRecords, "acc", "%");
+}
+
+$("histFilters").addEventListener("click", event => {
+  const button = event.target.closest("[data-history-filter]");
+  if (!button) return;
+  historyFilter = button.dataset.historyFilter;
+  renderHistory();
+});
+
+/* =========================================================
+   35. ACHIEVEMENTS COLLECTION
+========================================================= */
+
+function renderAchievements() {
+  const summary = getAchievementSummary();
+  const unlocked = updateAchievementUnlocks(false);
+
+  $("achProgress").textContent = unlocked.length + " of " + ACHIEVEMENTS.length + " achievements unlocked · " + summary.totalGames + " games completed";
+  $("badgeGrid").innerHTML = ACHIEVEMENTS.map(achievement => {
+    const isUnlocked = unlocked.includes(achievement.id);
+    return `
+      <article class="badgecard ${isUnlocked ? "unlocked" : "locked"}">
+        <span class="bicon">${isUnlocked ? achievement.icon : "🔒"}</span>
+        <h4>${escapeHTML(achievement.name)}</h4>
+        <p>${escapeHTML(achievement.desc)}</p>
+        <span class="bxp">${isUnlocked ? "UNLOCKED" : "LOCKED"} · ${achievement.xp} XP</span>
+      </article>
+    `;
+  }).join("");
+}
+
+/* =========================================================
+   36. MULTIPLAYER LOBBY PREVIEW
+========================================================= */
+
+function switchMultiplayerTab(tab) {
+  const create = tab === "create";
+  $("mpTabCreate").classList.toggle("on", create);
+  $("mpTabJoin").classList.toggle("on", !create);
+  $("mpCreatePanel").classList.toggle("on", create);
+  $("mpJoinPanel").classList.toggle("on", !create);
+}
+
+function makeRoomCode() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let code = "";
+  for (let index = 0; index < 6; index++) {
+    code += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return code;
+}
+
+$("mpTabCreate").addEventListener("click", () => switchMultiplayerTab("create"));
+$("mpTabJoin").addEventListener("click", () => switchMultiplayerTab("join"));
+
+$("mpCreateBtn").addEventListener("click", () => {
+  previewRoomCode = makeRoomCode();
+  previewReady = false;
+  $("mpRoomCode").textContent = previewRoomCode;
+  $("mpRoomCodeWrap").hidden = false;
+  $("mpReadyBtn").hidden = false;
+  $("mpReadyBtn").textContent = "✅ I'm ready";
+  $("mpStartBtn").hidden = false;
+  $("mpStartBtn").disabled = true;
+  $("mpSlots").innerHTML = `
+    <div class="mp-slot you ready">
+      <div class="mavatar">${cfg.avatar}</div>
+      <div class="mname">${escapeHTML(cfg.nick || regName)}</div>
+      <div class="mready">Host · Not ready</div>
+    </div>
+    <div class="mp-slot empty">Waiting for player…</div>
+    <div class="mp-slot empty">Waiting for player…</div>
+    <div class="mp-slot empty">Waiting for player…</div>
+  `;
+  $("mpMsg").textContent = "Preview room created on this device. It is not visible to other players until a multiplayer server is connected.";
+  toast("info", "Preview room created", "This room code is local only.", "👥");
+});
+
+$("mpReadyBtn").addEventListener("click", () => {
+  if (!previewRoomCode) return;
+  previewReady = !previewReady;
+  $("mpReadyBtn").textContent = previewReady ? "↩ Not ready" : "✅ I'm ready";
+  const hostStatus = $("mpSlots").querySelector(".mready");
+  if (hostStatus) hostStatus.textContent = "Host · " + (previewReady ? "Ready" : "Not ready");
+  $("mpMsg").textContent = "Your local preview status is " + (previewReady ? "ready" : "not ready") + ". A server is still required to invite players or start a real match.";
+});
+
+$("mpStartBtn").addEventListener("click", () => {
+  $("mpMsg").textContent = "A live multiplayer server is not connected yet. No online match has been started.";
+});
+
+$("mpCopyCode").addEventListener("click", async () => {
+  if (!previewRoomCode) return;
+  try {
+    await navigator.clipboard.writeText(previewRoomCode);
+    toast("info", "Room code copied", previewRoomCode, "📋");
+  } catch (error) {
+    $("mpMsg").textContent = "Copy is unavailable in this browser. Select the room code and copy it manually.";
+  }
+});
+
+function mp(name) {
+  $("mpMsg").textContent = `Cannot join "${String(name).slice(0, 40)}": real multiplayer is not connected to a server yet.`;
+  toast("info", "Multiplayer preview", "A live server is required to join rooms.", "🔌");
+}
+
+/* =========================================================
+   37. CSV EXPORT — ANONYMIZED RESEARCH MODE ONLY
+========================================================= */
+
+function csvCell(value) {
+  const text = String(value ?? "");
+  return '"' + text.replace(/"/g, '""') + '"';
+}
+
+function exportResearchCSV() {
+  const records = myResults();
+  if (!records.length) {
+    toast("info", "No research results yet", "Complete a Single Player research round first.", "📄");
+    return;
+  }
+
+  const columns = [
+    ["record_id", "recordId"],
+    ["participant_code", "participantCode"],
+    ["grade", "grade"],
+    ["played_at", "playedAt"],
+    ["attempt_number", "n"],
+    ["difficulty", "diff"],
+    ["time_limit_seconds", "limit"],
+    ["duration_seconds", "durationSeconds"],
+    ["wpm", "wpm"],
+    ["accuracy_percent", "acc"],
+    ["correct_characters", "cc"],
+    ["incorrect_characters", "wc"],
+    ["mistakes", "bad"],
+    ["characters_typed", "typed"],
+    ["score", "score"],
+    ["words_completed", "words"]
+  ];
+
+  const lines = [
+    columns.map(column => csvCell(column[0])).join(","),
+    ...records.map(record => columns.map(column => csvCell(record[column[1]])).join(","))
+  ];
+
+  const blob = new Blob(["\uFEFF" + lines.join("\r\n")], {
+    type: "text/csv;charset=utf-8"
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "audio-typing-quest-research-results.csv";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast("info", "CSV exported", records.length + " anonymized research records exported.", "⬇️");
+}
+
+$("csvBtn").addEventListener("click", exportResearchCSV);
+$("csvBtn2").addEventListener("click", exportResearchCSV);
+$("exportResultsBtn").addEventListener("click", exportResearchCSV);
+
+/* =========================================================
+   38. FINAL GAME BUTTONS AND KEYBOARD CONTROLS
+========================================================= */
+
+$("retry").addEventListener("click", () => startGame(lastModeKey));
+$("replay").addEventListener("click", say);
+$("submit").addEventListener("click", submit);
+$("skip").addEventListener("click", skip);
+$("finishPractice").addEventListener("click", () => {
+  if (g && g.mode.endsBy === "manual") finish();
+});
+
+$("quit").addEventListener("click", () => {
+  if (!g) return;
+  openConfirm(
+    "Quit this round? The unfinished attempt will not be saved.",
+    () => {
+      stop();
+      g = null;
+      show("dash");
+    },
+    "Quit game"
+  );
 });
 
 $("typed").addEventListener("keydown", event => {
-
   if (event.key === "Enter") {
-
     event.preventDefault();
-
     submit();
-
   } else if (event.key === "ArrowUp") {
-
     event.preventDefault();
-
     say();
   }
 });
 
 /* =========================================================
-   31. INITIALIZE GAME
+   39. INITIALIZE
 ========================================================= */
 
 applyTheme();
-
+applyMotionSettings();
 show("dash");
 
-/*
-  Retry previously queued research results when the game opens.
-*/
-
 window.addEventListener("load", () => {
-
   setTimeout(() => {
-
     void flushPendingResearchUploads();
-
   }, 1200);
 });
 
